@@ -1,9 +1,12 @@
 import type { Metadata } from "next";
 import { Inter, Plus_Jakarta_Sans, Work_Sans } from "next/font/google";
+import { SiteHeader } from "@/components/federation/site-header";
+import { SiteFooter } from "@/components/federation/site-footer";
+import { brand } from "@/lib/pakistan-guide-content";
 import "./globals.css";
 
 const plusJakartaSans = Plus_Jakarta_Sans({
-  variable: "--font-plus-jakarta",
+  variable: "--font-plus-jakarta-sans",
   subsets: ["latin"],
   display: "swap",
 });
@@ -21,9 +24,21 @@ const inter = Inter({
 });
 
 export const metadata: Metadata = {
-  title: "Turkish Student Federation | Student Leadership and Community",
-  description:
-    "Homepage for Turkish Student Federation, focused on student leadership, academic support, community life, and cultural belonging.",
+  metadataBase: new URL(brand.url),
+  title: "Pakistan Öğrenci Rehberi | Resmi İşlemler, Üniversiteler ve Yaşam",
+  description: brand.description,
+  openGraph: {
+    siteName: brand.name,
+    type: "website",
+    title: "Pakistan Öğrenci Rehberi | Resmi İşlemler, Üniversiteler ve Yaşam",
+    description: brand.description,
+    url: brand.url,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: brand.name,
+    description: brand.description,
+  },
 };
 
 export default function RootLayout({
@@ -32,12 +47,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${plusJakartaSans.variable} ${workSans.variable} ${inter.variable} h-full bg-background antialiased`}
-    >
-      <body className="min-h-full bg-background text-foreground">
-        {children}
+    <html lang="tr" className={`${plusJakartaSans.variable} ${workSans.variable} ${inter.variable}`}>
+      <body className="antialiased selection:bg-primary/20 selection:text-primary">
+        <SiteHeader />
+        <main id="top">{children}</main>
+        <SiteFooter />
       </body>
     </html>
   );
